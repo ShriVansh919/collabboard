@@ -185,7 +185,7 @@ footer .peel { display: flex; gap: 10px; width: 154px; justify-content: center; 
 .asking .watchit { display: none; }
 .games-on { position: fixed; right: 108px; top: 16px; height: 42px; padding: 0 20px 1px; border-radius: 10px; background: #ffc800; font-weight: 700; font-size: 15px; transition: transform 0.4s var(--spring), opacity 0.4s; }
 .games-on:hover { transform: scale(1.03); }
-.example .games-on { right: 164px; }
+.example .games-on { right: 180px; }
 .lobby { position: fixed; right: 22px; top: 68px; width: 350px; padding: 8px; display: grid; gap: 2px; border-radius: 14px; background: #fff; box-shadow: 0 0 0 2px var(--ink); z-index: 5; animation: drop 0.4s var(--spring); }
 .lobby button { display: grid; gap: 2px; padding: 12px 14px 13px; border-radius: 8px; text-align: left; transition: background 0.2s; }
 .lobby button:not(:disabled):hover, .lobby .pick { background: rgb(255 200 0 / 0.3); }
