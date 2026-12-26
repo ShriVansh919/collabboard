@@ -1,0 +1,23 @@
+{
+  "name": "collabboard",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "mkdir -p dist && (wrangler dev --port 4602 & vite)",
+    "build": "npm run check && vite build",
+    "check": "tsc && tsc -p src/server",
+    "test": "vitest run",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.13.2",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.177.0"
+  }
+}

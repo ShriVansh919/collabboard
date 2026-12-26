@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "collabboard",
+  "main": "src/server/index.ts",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "dist", "not_found_handling": "single-page-application", "run_worker_first": ["/api/*"] },
+  // Every board is one Durable Object: a tiny server with its own SQLite database.
+  "durable_objects": { "bindings": [{ "name": "BOARDS", "class_name": "BoardRoom" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BoardRoom"] }],
+  // At most 10 new boards a minute from one address.
+  "ratelimits": [{ "name": "NEW_BOARDS", "namespace_id": "4601", "simple": { "limit": 10, "period": 60 } }],
+  "observability": { "enabled": true }
+}

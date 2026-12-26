@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CollabBoard</title>
+<meta name="description" content="A whiteboard you draw on together. Share a link and draw at the same time, no sign-up.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="CollabBoard">
+<meta property="og:description" content="A whiteboard you draw on together">
+<meta property="og:image" content="https://collabboard.shrivansh.workers.dev/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/mona.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body class="home fresh">
+<canvas class="light" aria-hidden="true"></canvas>
+<main class="stage" aria-label="Board"></main>
+<div class="cursors" aria-hidden="true"></div>
+<canvas class="fx" aria-hidden="true"></canvas>
+
+<section class="hero">
+  <h1 class="vh">CollabBoard</h1>
+  <p>A whiteboard you draw on together</p>
+  <div class="first">
+    <button class="go start">Start drawing</button>
+    <a class="go second" href="/play">Play</a>
+  </div>
+  <a class="watchit" href="/example">See an example</a>
+  <form class="ask">
+    <label class="vh" for="ask-name">Your name</label>
+    <input id="ask-name" maxlength="20" placeholder="Your name" autocomplete="nickname" spellcheck="false" required>
+    <div class="inks" role="group" aria-label="Your ink"></div>
+    <button class="go">Start</button>
+  </form>
+  <nav class="recent" aria-label="Your boards"></nav>
+</section>
+
+<header>
+  <a class="logo" href="/" aria-label="CollabBoard, back to start"></a>
+  <input class="name" aria-label="Board name" placeholder="Name it" maxlength="40" spellcheck="false" autocomplete="off">
+</header>
+<button class="games-on">Play</button>
+<button class="invite">Invite</button>
+<a class="own" href="/">Start your own</a>
+<div class="share" role="dialog" aria-label="Invite" hidden>
+  <p>Anyone with this link can draw here</p>
+  <div><input class="link" readonly aria-label="Link to this board"><button class="copy">Copy</button></div>
+  <label>Your name <input class="alias" maxlength="20" spellcheck="false" autocomplete="nickname"></label>
+</div>
+
+<div class="lobby" role="dialog" aria-label="Play a game" hidden>
+  <button data-kind="blind"><b>Blind sheets</b><span>Everyone draws one part of a secret whole</span></button>
+  <button data-kind="guess"><b>Guess it</b><span>One draws, the others race to guess</span></button>
+  <button data-kind="match"><b>Match it</b><span>Copy a picture together, one ink each</span></button>
+  <p></p>
+</div>
+
+<section class="games-page" aria-label="Games">
+  <ul class="games"></ul>
+</section>
+
+<svg class="guide-box" aria-hidden="true"><g class="guide"></g></svg>
+<div class="zones" aria-hidden="true"></div>
+<div class="frame" hidden></div>
+<div class="hud">
+  <div class="strip"></div>
+  <div class="host"></div>
+  <p class="task" role="status"></p>
+  <div class="rounds" aria-hidden="true"></div>
+  <output class="clock" aria-label="Seconds left"></output>
+  <button class="quit" aria-label="Leave the game" title="Leave the game"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<canvas class="target" role="img" aria-label="The picture to copy" hidden></canvas>
+<div class="score" hidden><b>0</b><div class="stars" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5l5.600 12.300 13.400 1.500-10 9 2.800 13.200L24 34.400 12.200 41 15 27.800l-10-9 13.400-1.500z"/></svg><svg viewBox="0 0 48 48"><path d="M24 5l5.600 12.300 13.400 1.500-10 9 2.800 13.200L24 34.400 12.200 41 15 27.800l-10-9 13.400-1.500z"/></svg><svg viewBox="0 0 48 48"><path d="M24 5l5.600 12.300 13.400 1.500-10 9 2.800 13.200L24 34.400 12.200 41 15 27.800l-10-9 13.400-1.500z"/></svg></div><small></small></div>
+<div class="final" hidden><h2></h2><ol></ol></div>
+<form class="guess" hidden><input maxlength="30" aria-label="Your guess" placeholder="Your guess" autocomplete="off" autocapitalize="off" spellcheck="false"><button>Send</button></form>
+<div class="acts"></div>
+<div class="shout" aria-hidden="true"></div>
+<button class="mute" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="cross" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+
+<div class="tray" role="toolbar" aria-label="Tools">
+  <button data-tool="draw" data-w="7" aria-label="Pen" title="Pen (D)"><svg viewBox="0 0 150 24"><path d="M0 3h96q4 0 6 2l8 4v6l-8 4q-2 2-6 2H0z" fill="url(#body)"/><path d="M70 3h12v18H70z" fill="currentColor"/><path d="M110 9.500l14 1.300v2.400l-14 1.300z" fill="#d9ddcf"/><path d="M124 10.800h7q2 0 2 1.200t-2 1.200h-7z" fill="currentColor"/></svg></button>
+  <button data-tool="draw" data-w="46" data-soft aria-label="Marker" title="Marker"><svg viewBox="0 0 150 40"><path d="M0 2h92q5 0 7 3l7 6v18l-7 6q-2 3-7 3H0z" fill="url(#body)"/><path d="M62 2h20v36H62z" fill="currentColor"/><path d="M106 11h10v18h-10z" fill="#d9ddcf"/><path d="M116 13h12l8 5v9h-20z" fill="currentColor"/></svg></button>
+  <button data-tool="fill" data-w="4" aria-label="Fill" title="Fill (F): draw round an area and it fills"><svg viewBox="0 0 150 52"><path d="M0 6h70q6 0 10 5l8 8h16v14H88l-8 8q-4 5-10 5H0z" fill="url(#body)"/><path d="M0 17h66q6 0 9 4l6 5-6 5q-3 4-9 4H0z" fill="currentColor"/><path d="M104 15h12v22h-12z" fill="currentColor"/><path d="M132 18q9 10 9 15a9 9 0 0 1-18 0q0-5 9-15z" fill="currentColor"/></svg></button>
+  <button data-tool="note" aria-label="Note" title="Note (N)"><svg viewBox="0 0 150 54"><path d="M52 6h72v36l-10 10H52z" fill="currentColor" opacity=".32"/><path d="M114 52V42h10z" fill="currentColor" opacity=".7"/><path d="M30 0h72v46H30z" fill="currentColor" opacity=".26"/></svg></button>
+  <button data-tool="erase" aria-label="Eraser" title="Eraser (E)"><svg viewBox="0 0 150 40"><path d="M54 4h62q14 0 14 16t-14 16H54z" fill="#ffd9e4"/><path d="M0 1h84v38H0z" fill="url(#body)"/><path d="M0 1h84v38H0z" fill="currentColor" opacity=".9"/><path d="M52 1h7v38h-7z" fill="#fff" opacity=".85"/></svg></button>
+  <button data-tool="move" aria-label="Move" title="Move (V)"><svg viewBox="0 0 150 62"><path d="M0 24h80v14H0z" fill="url(#body)"/><circle cx="104" cy="31" r="28" fill="#fff" opacity=".55"/><circle cx="104" cy="31" r="27" fill="none" stroke="#2b1035" stroke-width="7"/><path d="M88 27q5-11 16-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg></button>
+  <div class="inks" role="group" aria-label="Your ink"></div>
+</div>
+
+<div class="zoom" role="group" aria-label="Zoom">
+  <button class="less" aria-label="Zoom out" title="Zoom out (-)"><svg viewBox="0 0 24 24"><path d="M6 12h12"/></svg></button>
+  <button class="fit" title="Fit everything (0)">100%</button>
+  <button class="more" aria-label="Zoom in" title="Zoom in (+)"><svg viewBox="0 0 24 24"><path d="M6 12h12M12 6v12"/></svg></button>
+</div>
+
+<footer>
+  <button class="undo" aria-label="Undo" title="Undo (Ctrl Z)"><svg viewBox="0 0 24 24"><path d="M9 5 4 10l5 5M4.500 10H14a5.500 5.500 0 0 1 0 11h-3"/></svg></button>
+  <button class="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)"><svg viewBox="0 0 24 24"><path d="m15 5 5 5-5 5M19.500 10H10a5.500 5.500 0 0 0 0 11h3"/></svg></button>
+  <button class="play" aria-label="Replay" title="Replay from the first line"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.600-5.900M4 4.500V9h4.500"/><path d="m10.500 9.300 4.300 2.700-4.300 2.700z" fill="currentColor"/></svg></button>
+  <button class="save" aria-label="Save as a picture" title="Save as a picture"><svg viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.500-4.500M12 15l-4.500-4.500M5 19.500h14"/></svg></button>
+  <button class="peel" aria-pressed="false" title="Peel apart (P)"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.500-9 4.500-9-4.500zM3 12l9 4.500 9-4.500M3 16.500 12 21l9-4.500"/></svg><span>Peel apart</span></button>
+</footer>
+
+<div class="reel" role="group" aria-label="Replay">
+  <button class="pause" aria-label="Pause"><svg viewBox="0 0 24 24"><path class="go-on" d="m8 5 11 7-11 7z"/><path class="hold" d="M8.500 5.500v13M15.500 5.500v13"/></svg></button>
+  <input type="range" min="0" max="1000" value="0" aria-label="Moment">
+  <button class="done">Done</button>
+</div>
+<div class="say" role="status"></div>
+<p class="sorry">CollabBoard draws with WebGL 2, and this browser does not have it. Try a newer browser.</p>
+
+<svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="body" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".45" stop-color="#f3f5ec"/><stop offset="1" stop-color="#c9cfbb"/></linearGradient></defs></svg>
+<script type="module" src="/src/client/main.ts"></script>
+</body>
+</html>
